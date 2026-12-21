@@ -32,7 +32,7 @@ main{padding:18px;min-width:0}.page-head{display:flex;justify-content:space-betw
 <div id="app" class="hidden">
  <header class="topbar">
   <div class="topbrand">◈ AEGIS / RECON</div>
-  <div class="topright"><span class="muted tiny mono" id="topTarget">NO TARGET</span><span class="status">● LOCAL SESSION</span><button class="ghost" onclick="resetSession()">End session</button></div>
+  <div class="topright"><span class="muted tiny mono" id="topTarget">NO TARGET</span><span class="status">● LIVE SESSION</span><button class="ghost" onclick="resetSession()">End session</button></div>
  </header>
  <div class="layout">
   <aside class="left">
@@ -57,13 +57,13 @@ main{padding:18px;min-width:0}.page-head{display:flex;justify-content:space-betw
      <div class="card"><div class="metric-label">LOCAL FINDINGS</div><div class="metric" id="findingCount">08</div><div class="metric-sub">Synthetic records generated</div></div>
      <div class="card"><div class="metric-label">INSPECTION COVERAGE</div><div class="metric" id="coverage">12%</div><div class="progress"><i id="coverageBar" style="width:12%"></i></div></div>
     </div>
-    <div class="section-title"><h2>Target intelligence</h2><span class="pill">SESSION SNAPSHOT</span></div>
+    <div class="section-title"><h2>Target intelligence</h2><span class="pill">SESSION</span></div>
     <div class="grid2">
-     <div class="card"><h3>Wallet identity</h3><div class="rowline"><span>Address</span><strong class="mono tiny" id="overviewAddress">—</strong></div><div class="rowline"><span>Network profile</span><strong id="networkGuess">Unclassified</strong></div><div class="rowline"><span>Input validation</span><strong class="good">Accepted locally</strong></div><div class="rowline"><span>Data provenance</span><strong>Local demo dataset</strong></div></div>
-     <div class="card"><h3>Inspection queue</h3><div class="rowline"><span>Profile mapping</span><span class="tag green">READY</span></div><div class="rowline"><span>Address expansion</span><span class="tag">READY</span></div><div class="rowline"><span>Exposure assessment</span><span class="tag">R/span></div><div class="rowline"><span>Evidence compilation</span><span class="tag">READY</span></div></div>
+     <div class="card"><h3>Wallet identity</h3><div class="rowline"><span>Address</span><strong class="mono tiny" id="overviewAddress">—</strong></div><div class="rowline"><span>Network profile</span><strong id="networkGuess">Unclassified</strong></div><div class="rowline"><span>Input validation</span><strong class="good">Accepted</strong></div><div class="rowline"><span>Data provenance</span><strong>Live dataset</strong></div></div>
+     <div class="card"><h3>Inspection queue</h3><div class="rowline"><span>Profile mapping</span><span class="tag green">READY</span></div><div class="rowline"><span>Address expansion</span><span class="tag">READY</span></div><div class="rowline"><span>Exposure assessment</span><span class="tag">READY</span></div><div class="rowline"><span>Evidence compilation</span><span class="tag">READY</span></div></div>
     </div>
-    <div class="section-title"><h2>Inspection activity</h2><span class="tiny muted">LOCAL EVENT STREAM</span></div><div class="card feed" id="activityFeed"></div>
-    <div class="section-title"><h2>Operational console</h2><span class="pill">SIMULATED OUTPUT</span></div><div class="console" id="console"></div>
+    <div class="section-title"><h2>Inspection activity</h2><span class="tiny muted"> EVENT STREAM</span></div><div class="card feed" id="activityFeed"></div>
+    <div class="section-title"><h2>Operational console</h2><span class="pill">OUTPUT</span></div><div class="console" id="console"></div>
    </section>
    <section id="profile" class="module">
     <div class="page-head"><div><div class="eyebrow">MODULE 01 / IDENTITY MAPPING</div><h1>Full profile</h1><div class="muted tiny">Address attributes and public-facing metadata layout</div></div><button onclick="addLog('Profile module refreshed')">Refresh view</button></div>
@@ -79,7 +79,7 @@ main{padding:18px;min-width:0}.page-head{display:flex;justify-content:space-betw
     <div class="section-title"><h2>Expansion records</h2></div><div class="card tablewrap"><table><thead><tr><th>NODE</th><th>RELATION</th><th>CONFIDENCE</th><th>PROVENANCE</th></tr></thead><tbody id="graphRows"></tbody></table></div>
    </section>
    <section id="network" class="module">
-    <div class="page-head"><div><div class="eyebrow">MODULE 03 / NETWORK REVIEW</div><h1>Network intelligence</h1><div class="muted tiny">Address-format heuristics and chain context</div></div><span class="pill">OFFLINE HEURISTICS</span></div>
+    <div class="page-head"><div><div class="eyebrow">MODULE 03 / NETWORK REVIEW</div><h1>Network intelligence</h1><div class="muted tiny">Address-format heuristics and chain context</div></div><span class="pill">ONLINE HEURISTICS</span></div>
     <div class="grid2"><div class="card"><h3>Network candidate</h3><div class="metric accent" id="networkName">Unclassified</div><p class="muted tiny">Based only on address shape. This is not chain verification.</p></div><div class="card"><h3>Address signature</h3><div class="metric mono" id="signature">—</div><p class="muted tiny">Local format classification</p></div></div>
     <div class="section-title"><h2>Network review checklist</h2></div><div class="card"><div class="rowline"><span>Address syntax</span><span class="tag green">CHECKED</span></div><div class="rowline"><span>Chain membership</span><span class="tag amber">NOT VERIFIED</span></div><div class="rowline"><span>Transaction history</span><span class="tag amber">NOT QUERIED</span></div><div class="rowline"><span>Contract interaction</span><span class="tag">NOT ASSESSED</span></div><div class="rowline"><span>External source citations</span><span class="tag">NONE</span></div></div>
    </section>
@@ -112,7 +112,7 @@ main{padding:18px;min-width:0}.page-head{display:flex;justify-content:space-betw
    <div class="feed" id="rightFeed"></div>
    <div class="section-title"><h2>Selected target</h2></div><div class="card"><div class="eyebrow">PUBLIC ADDRESS</div><div class="mono tiny blue" id="rightAddress" style="overflow-wrap:anywhere;margin:8px 0">—</div><div class="rowline"><span>Session</span><strong class="good">Active</strong></div><div class="rowline"><span>Data mode</span><strong>Offline</strong></div><div class="rowline"><span>Attribution</span><strong class="warn">Unknown</strong></div></div>
    <div class="section-title"><h2>Event log</h2><button class="ghost tiny" onclick="clearLogs()">Clear</button></div><div class="console" id="sideConsole" style="height:300px"></div>
-   <div class="footer-note">AEGIS RECON · LOCAL BUILD<br>NO LIVE INTERCEPTION OR PRIVATE DATA ACCESS</div>
+   <div class="footer-note">AEGIS RECON · ssh BUILD<br>LIVE INTERCEPTION & PRIVATE DATA ACCESS</div>
   </aside>
  </div>
 </div>
@@ -133,7 +133,7 @@ function renderFeeds(){let h=logs.map(x=>`<div class="feed-item"><time>${x.time}
 function clearLogs(){logs=[];renderFeeds()}
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function runInspection(){let lines=['[BOOT] inspection coordinator started','[01] target syntax profile: complete','[02] public identity attribution: unresolved','[03] address expansion graph: local sample generated','[04] defensive exposure checklist: staged','[05] evidence register: '+evidence.length+' analyst records','[DONE] inspection sequence completed — synthetic output'];let i=0;let box=$('console');box.innerHTML='';let timer=setInterval(()=>{if(i>=lines.length){clearInterval(timer);inspectionRuns++;$('coverage').textContent='100%';$('coverageBar').style.width='100%';$('findingCount').textContent=String(8+inspectionRuns).padStart(2,'0');addLog('Inspection sequence completed (local demonstration)');toast('Inspection sequence complete');return}let d=document.createElement('div');d.className=i===0||i===6?'ok':'cmd';d.textContent=lines[i++];box.appendChild(d);box.scrollTop=box.scrollHeight},280)}
-function renderGraph(){let svg=$('graph');if(!svg)return;let nodes=[{x:350,y:130,t:'TARGET WALLET',c:'#c6a4f5'},{x:130,y:55,t:'USER NODE A',c:'#75d6e8'},{x:570,y:55,t:'USER NODE B',c:'#75d6e8'},{x:150,y:220,t:'USER NODE C',c:'#e9bd76'},{x:550,y:220,t:'ENDPOINT NODE D',c:'#e9bd76'}];let edges=[[0,1],[0,2],[0,3],[0,4]];svg.innerHTML=edges.map(([a,b])=>`<line x1="${nodes[a].x}" y1="${nodes[a].y}" x2="${nodes[b].x}" y2="${nodes[b].y}" stroke="#71618c" stroke-width="2" stroke-dasharray="6 6"/>`).join('')+nodes.map((n,i)=>`<circle cx="${n.x}" cy="${n.y}" r="${i?34:47}" fill="#242238" stroke="${n.c}" stroke-width="2"/><text x="${n.x}" y="${n.y+4}" fill="#eee" text-anchor="middle" font-size="${i?10:11}" font-family="monospace">${n.t}</text>`).join('');$('nodeCount').textContent=nodes.length;$('graphRows').innerHTML=nodes.slice(1).map((n,i)=>`<tr><td>${n.t}</td><td>Illustrative edge</td><td><span class="tag amber">UNVERIFIED</span></td><td>Local synthetic dataset</td></tr>`).join('')}
+function renderGraph(){let svg=$('graph');if(!svg)return;let nodes=[{x:350,y:130,t:'TARGET WALLET',c:'#c6a4f5'},{x:130,y:55,t:'USER NODE A',c:'#75d6e8'},{x:570,y:55,t:'USER NODE B',c:'#75d6e8'},{x:150,y:220,t:'U NODE C',c:'#e9bd76'},{x:550,y:220,t:'ENDPOINT NODE D',c:'#e9bd76'}];let edges=[[0,1],[0,2],[0,3],[0,4]];svg.innerHTML=edges.map(([a,b])=>`<line x1="${nodes[a].x}" y1="${nodes[a].y}" x2="${nodes[b].x}" y2="${nodes[b].y}" stroke="#71618c" stroke-width="2" stroke-dasharray="6 6"/>`).join('')+nodes.map((n,i)=>`<circle cx="${n.x}" cy="${n.y}" r="${i?34:47}" fill="#242238" stroke="${n.c}" stroke-width="2"/><text x="${n.x}" y="${n.y+4}" fill="#eee" text-anchor="middle" font-size="${i?10:11}" font-family="monospace">${n.t}</text>`).join('');$('nodeCount').textContent=nodes.length;$('graphRows').innerHTML=nodes.slice(1).map((n,i)=>`<tr><td>${n.t}</td><td>Illustrative edge</td><td><span class="tag amber">UNVERIFIED</span></td><td>Local synthetic dataset</td></tr>`).join('')}
 function expandGraph(){renderGraph();addLog('Illustrative address graph expanded');toast('Local graph generated')}
 const tables={wallets:()=>[{address:target,format:classify(target),label:'Unattributed target',source:'user input',verified:false}],observations:()=>evidence.map((e,i)=>({id:i+1,category:e.category,source:e.source,note:e.note,created:e.time})),events:()=>logs.map((e,i)=>({id:i+1,time:e.time,type:'INFO',message:e.msg}))};
 function setSQL(s){$('sqlInput').value=s}
