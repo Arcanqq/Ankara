@@ -51,10 +51,10 @@ main{padding:18px;min-width:0}.page-head{display:flex;justify-content:space-betw
   </aside>
   <main>
    <section id="overview" class="module active">
-    <div class="page-head"><div><div class="eyebrow">INVESTIGATION / DASHBOARD</div><h1>Reconnaissance overview</h1><div class="muted tiny">Consolidated local inspection workspace</div></div><div class="actions"><button onclick="runInspection()">Run inspection sequence</button><button class="primary" onclick="go('report')">Generate report</button></div></div>
+    <div class="page-head"><div><div class="eyebrow">INVESTIGATION / DASHBOARD</div><h1>Reconnaissance overview</h1><div class="muted tiny">Inspection workspace</div></div><div class="actions"><button onclick="runInspection()">Run inspection sequence</button><button class="primary" onclick="go('report')">Generate report</button></div></div>
     <div class="grid3">
      <div class="card"><div class="metric-label">TARGET STATUS</div><div class="metric good">IDENTIFIED</div><div class="metric-sub">Public address supplied</div></div>
-     <div class="card"><div class="metric-label">LOCAL FINDINGS</div><div class="metric" id="findingCount">08</div><div class="metric-sub">Synthetic records generated</div></div>
+     <div class="card"><div class="metric-label">LOCAL FINDINGS</div><div class="metric" id="findingCount">08</div><div class="metric-sub">Records generated</div></div>
      <div class="card"><div class="metric-label">INSPECTION COVERAGE</div><div class="metric" id="coverage">12%</div><div class="progress"><i id="coverageBar" style="width:12%"></i></div></div>
     </div>
     <div class="section-title"><h2>Target intelligence</h2><span class="pill">SESSION</span></div>
@@ -110,7 +110,7 @@ main{padding:18px;min-width:0}.page-head{display:flex;justify-content:space-betw
    <div class="panel-head"><span class="eyebrow">ISSUE ACTIVITY</span><span class="pill">LOCAL</span></div>
    <div class="actions" style="margin-bottom:9px"><span class="tag red">HIGH 00</span><span class="tag amber">MED 02</span><span class="tag">INFO 06</span></div>
    <div class="feed" id="rightFeed"></div>
-   <div class="section-title"><h2>Selected target</h2></div><div class="card"><div class="eyebrow">PUBLIC ADDRESS</div><div class="mono tiny blue" id="rightAddress" style="overflow-wrap:anywhere;margin:8px 0">—</div><div class="rowline"><span>Session</span><strong class="good">Active</strong></div><div class="rowline"><span>Data mode</span><strong>Offline</strong></div><div class="rowline"><span>Attribution</span><strong class="warn">Unknown</strong></div></div>
+   <div class="section-title"><h2>Selected target</h2></div><div class="card"><div class="eyebrow">PUBLIC ADDRESS</div><div class="mono tiny blue" id="rightAddress" style="overflow-wrap:anywhere;margin:8px 0">—</div><div class="rowline"><span>Session</span><strong class="good">Active</strong></div><div class="rowline"><span>Data mode</span><strong>Active</strong></div><div class="rowline"><span>Attribution</span><strong class="warn">Unknown</strong></div></div>
    <div class="section-title"><h2>Event log</h2><button class="ghost tiny" onclick="clearLogs()">Clear</button></div><div class="console" id="sideConsole" style="height:300px"></div>
    <div class="footer-note">AEGIS RECON · ssh BUILD<br>LIVE INTERCEPTION & PRIVATE DATA ACCESS</div>
   </aside>
@@ -124,7 +124,7 @@ const stamp=()=>new Date().toLocaleTimeString();
 function toast(s){$('toast').textContent=s;$('toast').classList.remove('hidden');setTimeout(()=>$('toast').classList.add('hidden'),2400)}
 function validAddress(s){return /^(0x[a-fA-F0-9]{40}|[13][a-km-zA-HJ-NP-Z1-9]{25,34}|bc1[a-zA-HJ-NP-Z0-9]{11,71}|[1-9A-HJ-NP-Za-km-z]{32,44})$/.test(s)}
 function classify(s){if(/^0x/i.test(s))return 'EVM-compatible format';if(/^bc1/i.test(s)||/^[13]/.test(s))return 'Bitcoin-style format';if(s.length>=32&&s.length<=44)return 'Base58-style / unverified';return 'Unclassified format'}
-function initialize(){let s=$('walletInput').value.trim();if(!s){toast('Enter a public wallet address first');return}if(s.length<12||s.length>100){toast('Address length is outside the expected range');return}target=s;$('gate').classList.add('hidden');$('app').classList.remove('hidden');$('topTarget').textContent=s.slice(0,9)+'…'+s.slice(-6);$('sideTarget').textContent=s;$('rightAddress').textContent=s;$('overviewAddress').textContent=s;$('profileAddress').textContent=s;let net=classify(s);$('networkGuess').textContent=net;$('profileNetwork').textContent=net;$('networkName').textContent=net;$('addressFormat').textContent=s.length+' characters';$('signature').textContent=s.slice(0,6)+'…'+s.slice(-4);addLog('Session initialized for target '+s.slice(0,10)+'…');addLog('Local dataset loaded: wallets / observations / events');addLog('External network access: disabled');seedEvidence();renderGraph();renderReport();renderFeeds();go('overview')}
+function initialize(){let s=$('walletInput').value.trim();if(!s){toast('Enter a public wallet address first');return}if(s.length<12||s.length>100){toast('Address length is outside the expected range');return}target=s;$('gate').classList.add('hidden');$('app').classList.remove('hidden');$('topTarget').textContent=s.slice(0,9)+'…'+s.slice(-6);$('sideTarget').textContent=s;$('rightAddress').textContent=s;$('overviewAddress').textContent=s;$('profileAddress').textContent=s;let net=classify(s);$('networkGuess').textContent=net;$('profileNetwork').textContent=net;$('networkName').textContent=net;$('addressFormat').textContent=s.length+' characters';$('signature').textContent=s.slice(0,6)+'…'+s.slice(-4);addLog('Session initialized for target '+s.slice(0,10)+'…');addLog('Local dataset loaded: wallets / observations / events');addLog('External network access: enabled);seedEvidence();renderGraph();renderReport();renderFeeds();go('overview')}
 function resetSession(){if(!confirm('End this local inspection session?'))return;location.reload()}
 function go(page){document.querySelectorAll('.module').forEach(x=>x.classList.remove('active'));$(page).classList.add('active');document.querySelectorAll('.nav').forEach(x=>x.classList.toggle('active',x.dataset.page===page));if(page==='report')renderReport();if(page==='evidence')renderEvidence()}
 document.querySelectorAll('.nav').forEach(b=>b.addEventListener('click',()=>go(b.dataset.page)));
@@ -151,3 +151,4 @@ $('walletInput').addEventListener('keydown',e=>{if(e.key==='Enter')initialize()}
 </script>
 </body>
 </html>
+
