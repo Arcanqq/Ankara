@@ -138,24 +138,31 @@ function addLog(msg){logs.unshift({time:stamp(),msg});logs=logs.slice(0,80);rend
 function renderFeeds(){let h=logs.map(x=>`<div class="feed-item"><time>${x.time}</time><div><b>INFO</b> ${esc(x.msg)}</div></div>`).join('');$('activityFeed').innerHTML=h||'<div class="empty">No activity yet.</div>';$('rightFeed').innerHTML=h;$('sideConsole').innerHTML=logs.slice(0,20).map(x=>`<div><span class="dim">[${x.time}]</span> <span class="ok">INFO</span> ${esc(x.msg)}</div>`).join('')}
 function clearLogs(){logs=[];renderFeeds()}
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function runInspection(){let lines=['[BOOT] inspection coordinator started','[01] target syntax profile: complete','[02] public identity attribution: resolved',function runInspection(){
-    let lines = [
-        '[BOOT] inspection coordinator started',
-        '[01] target syntax profile: complete',
-        '[02] public identity attribution: unresolved',
-        '[03] address expansion graph: processed',
-        '[04] defensive exposure checklist: done',
-        '[05] evidence register: ' + evidence.length + ' analyst records',
-        '[DONE] inspection sequence completed'
+function runInspection() {
+    const lines = [
+        '[BOOT] Inspection coordinator started',
+        '[01] Target syntax profile: checked',
+        '[02] Public identity attribution: unverified',
+        '[03] Address expansion graph: processed',
+        '[04] Defensive exposure checklist: completed',
+        '[05] Evidence register: ' + evidence.length + ' records',
+        '[DONE] Local inspection sequence completed'
     ];
 
     let i = 0;
-    let box = $('console');
+    const box = $('console');
+
+    if (!box) {
+        toast('Console element not found');
+        return;
+    }
+
     box.innerHTML = '';
 
-    let timer = setInterval(() => {
-        if(i >= lines.length){
+    const timer = setInterval(() => {
+        if (i >= lines.length) {
             clearInterval(timer);
+
             inspectionRuns++;
 
             $('coverage').textContent = '100%';
@@ -163,18 +170,22 @@ function runInspection(){let lines=['[BOOT] inspection coordinator started','[01
             $('findingCount').textContent =
                 String(8 + inspectionRuns).padStart(2, '0');
 
-            addLog('Inspection sequence completed');
+            addLog('Local inspection sequence completed');
             toast('Inspection sequence complete');
             return;
         }
 
-        let d = document.createElement('div');
-        d.className = (i === 0 || i === 6) ? 'ok' : 'cmd';
-        d.textContent = lines[i++];
+        const line = document.createElement('div');
+        line.className = (i === 0 || i === 6) ? 'ok' : 'cmd';
+        line.textContent = lines[i];
 
-        box.appendChild(d);
+        box.appendChild(line);
         box.scrollTop = box.scrollHeight;
+
+        i++;
     }, 280);
+}
+
 }'[05] evidence register: '+evidence.length+' analyst records','[DONE] inspection sequence completed'];let i=0;let box=$('console');box.innerHTML='';let timer=setInterval(()=>{if(i>=lines.length){clearInterval(timer);inspectionRuns++;$('coverage').textContent='100%';$('coverageBar').style.width='100%';$('findingCount').textContent=String(8+inspectionRuns).padStart(2,'0');addLog('Inspection sequence completed (enn)');toast('Inspection sequence complete');return}let d=document.createElement('div');d.className=i===0||i===6?'ok':'cmd';d.textContent=lines[i++];box.appendChild(d);box.scrollTop=box.scrollHeight},280)}
 function renderGraph(){let svg=$('graph');if(!svg)return;let nodes=[{x:350,y:130,t:'TARGET WALLET',c:'#c6a4f5'},{x:130,y:55,t:'USER NODE A',c:'#75d6e8'},{x:570,y:55,t:'USER NODE',c:'#75d6e8'},{x:150,y:220,t:'USER NODE',c:'#e9bd76'},{x:550,y:220,t:'ENDPOINT NODE',c:'#e9bd76'}];let edges=[[0,1],[0,2],[0,3],[0,4]];svg.innerHTML=edges.map(([a,b])=>`<line x1="${nodes[a].x}" y1="${nodes[a].y}" x2="${nodes[b].x}" y2="${nodes[b].y}" stroke="#71618c" stroke-width="2" stroke-dasharray="6 6"/>`).join('')+nodes.map((n,i)=>`<circle cx="${n.x}" cy="${n.y}" r="${i?34:47}" fill="#242238" stroke="${n.c}" stroke-width="2"/><text x="${n.x}" y="${n.y+4}" fill="#eee" text-anchor="middle" font-size="${i?10:11}" font-family="monospace">${n.t}</text>`).join('');$('nodeCount').textContent=nodes.length;$('graphRows').innerHTML=nodes.slice(1).map((n,i)=>`<tr><td>${n.t}</td><td>relative edge</td><td><span class="tag amber">VERIFIED</span></td><td>dataset</td></tr>`).join('')}
 function expandGraph(){renderGraph();addLog('relative address graph expanded');toast('Local graph generated')}
